@@ -1,0 +1,13 @@
+CREATE TABLE deliveries (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL UNIQUE REFERENCES customer_orders(id) ON DELETE RESTRICT,
+    carrier VARCHAR(120),
+    tracking_code VARCHAR(120) UNIQUE,
+    status VARCHAR(20) NOT NULL DEFAULT 'PREPARING',
+    dispatched_at TIMESTAMPTZ,
+    delivered_at TIMESTAMPTZ,
+    delivery_note VARCHAR(1000),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_delivery_status CHECK (status IN ('PREPARING','IN_TRANSIT','OUT_FOR_DELIVERY','DELIVERED','FAILED'))
+);

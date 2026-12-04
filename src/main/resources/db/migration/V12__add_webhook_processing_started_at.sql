@@ -1,0 +1,5 @@
+ALTER TABLE payment_webhook_events
+ADD COLUMN processing_started_at TIMESTAMPTZ;
+
+CREATE INDEX idx_webhook_processing_started
+ON payment_webhook_events(processing_status, processing_started_at);
